@@ -1,0 +1,39 @@
+{
+  "eos_id": "eos3l5f",
+  "slug": "clamp",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "pointers_only",
+  "caveat": "Trained on the oldest 60% of the assays only, with both active and inactive results. The MoleculeNet test molecules, which the paper removes before pretraining, were still in the training data of these weights, so MoleculeNet scores of this embedding can be too optimistic.",
+  "licence_note": "PubChem sets no single licence for deposited data, hence NOASSERTION, copied from the October record.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "pubchem18-clamp",
+      "status": "pointer",
+      "dataset_role": "supervised-pretraining",
+      "dataset": "PubChem18 as prepared by the CLAMP authors: molecules, bioassays and assay descriptions (PubChem 2018)",
+      "n_compounds": 2120811,
+      "label_type": "binary",
+      "label_rule": "active or inactive in the PubChem assay",
+      "label_origin": "measured",
+      "negatives": "measured",
+      "reason_code": "public_dataset",
+      "reason": "The authors publish the prepared set (1.6 GB zip), so it is linked.",
+      "dataset_url": "https://cloud.ml.jku.at/s/2ybfLRXWSYb4DZN/download",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "database-terms",
+      "evidence": "The shipped clamp_clip/hp.json has dataset ./data/pubchem_large/ and split time_a. data/pubchem.md in ml-jku/clamp links this file, with 2,120,811 compounds, 21,002 assays and 223,219,241 measurements. The time_a training part (first 60% of the assays, 12,601) has 163,034,711 measurements, 2,232,744 of them active (counted 2026-12-24). The authors' checkpoint.pt stores 8 epochs and 1,273,712 steps of 1,024 pairs: exactly the full training part, not the actives alone.",
+      "confidence": "high",
+      "note": "hp.json says train_only_actives true, but the number of steps shows that the inactive results were used too, and that at most 598 measurements were left out, so the molecules that are also in MoleculeNet were not removed. The assay texts went through a frozen CLIP text encoder with its own training data; the served model does not run it."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
