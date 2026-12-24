@@ -4,7 +4,7 @@
   "task": "Representation",
   "subtask": "Featurization",
   "status": "pointers_only",
-  "caveat": "The pretraining set also holds validation and test assays, split by time. The shipped weights used only the training part, and only its active measurements.",
+  "caveat": "Trained on the oldest 60% of the assays only, with both active and inactive results. The MoleculeNet test molecules, which the paper removes before pretraining, were still in the training data of these weights, so MoleculeNet scores of this embedding can be too optimistic.",
   "licence_note": "PubChem sets no single licence for deposited data, hence NOASSERTION, copied from the October record.",
   "label_origin": "none",
   "negatives": "none",
@@ -18,17 +18,17 @@
       "dataset": "PubChem18 as prepared by the CLAMP authors: molecules, bioassays and assay descriptions (PubChem 2018)",
       "n_compounds": 2120811,
       "label_type": "binary",
-      "label_rule": "active in the PubChem assay; only active pairs were used",
+      "label_rule": "active or inactive in the PubChem assay",
       "label_origin": "measured",
-      "negatives": "unlabelled",
+      "negatives": "measured",
       "reason_code": "public_dataset",
       "reason": "The authors publish the prepared set (1.6 GB zip), so it is linked.",
       "dataset_url": "https://cloud.ml.jku.at/s/2ybfLRXWSYb4DZN/download",
       "data_license": "NOASSERTION",
       "data_license_basis": "database-terms",
-      "evidence": "The shipped clamp_clip/hp.json has dataset ./data/pubchem_large/, split time_a and train_only_actives true. data/pubchem.md in ml-jku/clamp links this file as the set used in the paper, with 2,120,811 compounds, 21,002 assays and 223,219,241 measurements.",
-      "confidence": "medium",
-      "note": "The weights do not name PubChem18 directly; it matches the paper and the settings. During training, other molecule and assay pairs of the same batch count as negatives. The authors removed 11,828 molecules that are also in MoleculeNet. The size of the training part was not found. Only the training part was used; the split is by time (time_a)."
+      "evidence": "The shipped clamp_clip/hp.json has dataset ./data/pubchem_large/ and split time_a. data/pubchem.md in ml-jku/clamp links this file, with 2,120,811 compounds, 21,002 assays and 223,219,241 measurements. The time_a training part (first 60% of the assays, 12,601) has 163,034,711 measurements, 2,232,744 of them active (counted 2026-12-24). The authors' checkpoint.pt stores 8 epochs and 1,273,712 steps of 1,024 pairs: exactly the full training part, not the actives alone.",
+      "confidence": "high",
+      "note": "hp.json says train_only_actives true, but the number of steps shows that the inactive results were used too, and that at most 598 measurements were left out, so the molecules that are also in MoleculeNet were not removed. The assay texts went through a frozen CLIP text encoder with its own training data; the served model does not run it."
     }
   ],
   "migration": {
