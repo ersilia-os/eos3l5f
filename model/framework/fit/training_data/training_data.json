@@ -1,0 +1,39 @@
+{
+  "eos_id": "eos3l5f",
+  "slug": "clamp",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "pointers_only",
+  "caveat": "The pretraining set also holds validation and test assays, split by time. The shipped weights used only the training part, and only its active measurements.",
+  "licence_note": "PubChem sets no single licence for deposited data, hence NOASSERTION, copied from the October record.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "pubchem18-clamp",
+      "status": "pointer",
+      "dataset_role": "supervised-pretraining",
+      "dataset": "PubChem18 as prepared by the CLAMP authors: molecules, bioassays and assay descriptions (PubChem 2018)",
+      "n_compounds": 2120811,
+      "label_type": "binary",
+      "label_rule": "active in the PubChem assay; only active pairs were used",
+      "label_origin": "measured",
+      "negatives": "unlabelled",
+      "reason_code": "public_dataset",
+      "reason": "The authors publish the prepared set (1.6 GB zip), so it is linked.",
+      "dataset_url": "https://cloud.ml.jku.at/s/2ybfLRXWSYb4DZN/download",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "database-terms",
+      "evidence": "The shipped clamp_clip/hp.json has dataset ./data/pubchem_large/, split time_a and train_only_actives true. data/pubchem.md in ml-jku/clamp links this file as the set used in the paper, with 2,120,811 compounds, 21,002 assays and 223,219,241 measurements.",
+      "confidence": "medium",
+      "note": "The weights do not name PubChem18 directly; it matches the paper and the settings. During training, other molecule and assay pairs of the same batch count as negatives. The authors removed 11,828 molecules that are also in MoleculeNet. The size of the training part was not found. Only the training part was used; the split is by time (time_a)."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
